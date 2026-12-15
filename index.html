@@ -1,273 +1,346 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahdi Bideh | Computer Vision and AI Engineer</title>
+<meta name="description" content="Mahdi Bideh, computer vision and AI engineer: image dehazing, object detection, license plate recognition, LLM agents and backend systems.">
+<link rel="canonical" href="https://mahdi76911.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahdi76911.github.io/">
+<meta property="og:title" content="Mahdi Bideh | Computer Vision and AI Engineer">
+<meta property="og:description" content="Image dehazing, object detection, license plate recognition, LLM agents and backend systems.">
+<meta property="og:image" content="https://mahdi76911.github.io/assets/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-32x32.png" sizes="32x32">
 <link rel="icon" href="favicon-16x16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahdi Bideh — Computer Vision & AI Engineer</title>
-<meta name="description" content="Mahdi Bideh — Computer Vision and AI Engineer: foggy image dehazing, object detection, pattern recognition, deep learning and AI systems.">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mahdi Bideh","jobTitle":"Computer Vision and AI Engineer","url":"https://mahdi76911.github.io/","email":"mailto:mahdi.76911@gmail.com","alumniOf":["Amirkabir University of Technology","Shahed University"],"sameAs":["https://github.com/mahdi76911","https://www.linkedin.com/in/mahdi-bideh/"]}
+</script>
 <style>
-  :root{
-    --blue:#1E569C; --blue-dark:#143C6E; --navy:#0D2B50;
-    --bg:#f4f7fb; --card:#ffffff; --ink:#1c2430; --muted:#5a6b80;
-    --line:#d8e2ee; --chip-bg:#e8f0fb; --chip-ink:#143C6E;
-    --hero-grad:linear-gradient(135deg,#0D2B50 0%,#1E569C 55%,#2E6FC2 100%);
-    --shadow:0 2px 12px rgba(13,43,80,.06);
-    --footer-bg:#0D2B50; --footer-ink:#cfe0f5;
-  }
-  [data-theme="dark"]{
-    --blue:#4d8fd6; --blue-dark:#6fa9e8; --navy:#0b1826;
-    --bg:#0d1420; --card:#141e2e; --ink:#dbe5f2; --muted:#8aa0bc;
-    --line:#243449; --chip-bg:#1c2f47; --chip-ink:#9cc3ef;
-    --hero-grad:linear-gradient(135deg,#070e18 0%,#0e2440 55%,#153a66 100%);
-    --shadow:0 2px 14px rgba(0,0,0,.45);
-    --footer-bg:#080e17; --footer-ink:#8fa8c9;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .25s,color .25s}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
+@font-face{font-family:"Schibsted Grotesk";src:url("assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --bg:#f3f6f8;--surface:#fff;--fog:#dfe6ec;--ink:#13202e;--soft:#4c5d6e;--line:#cdd7e0;
+  --blue:#1c4a87;--blue-ink:#fff;--detect:#c8480f;color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0f171f;--surface:#17222d;--fog:#1d2a36;--ink:#e7edf3;--soft:#a3b3c2;--line:#2c3c4b;
+  --blue:#9cc4f5;--blue-ink:#0c1a2a;--detect:#ff9a66;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;background:var(--bg);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--detect);outline-offset:3px;border-radius:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--surface);padding:.5rem 1rem;z-index:20}
+.skip:focus{left:1rem}
 
-  nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-  .brand{font-weight:700;color:var(--blue);font-size:1rem}
-  .navlinks{display:flex;gap:20px;align-items:center}
-  .navlinks a{color:var(--muted);font-size:.9rem;font-weight:600}
-  .navlinks a:hover{color:var(--blue);text-decoration:none}
-  #themeToggle{cursor:pointer;background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);width:34px;height:34px;font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-  #themeToggle:hover{color:var(--blue);border-color:var(--blue)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:60px}
+.name{font-weight:750;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.menu{display:flex;gap:1.4rem;list-style:none;padding:0}
+.menu a{color:var(--soft);text-decoration:none;font-size:.95rem;font-weight:550;padding:.5rem 0}
+.menu a:hover{color:var(--ink);text-decoration:underline}
+.icon{width:42px;height:42px;display:grid;place-items:center;flex:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer}
+.icon:hover{border-color:var(--soft)}
+.icon svg{width:20px;height:20px}
+.burger{display:none}
+[data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
 
-  header.hero{position:relative;background:var(--hero-grad);color:#fff;padding:76px 0 64px}
-  header.hero::before{content:"";position:absolute;inset:0;background:url('assets/hero-eye-bg.jpg') center/cover no-repeat;opacity:.16;pointer-events:none}
-  header.hero .wrap{position:relative;z-index:1}
-  .hero h1{font-size:2.6rem;letter-spacing:-.5px;margin-bottom:6px}
-  .hero .role{font-size:1.2rem;color:#cfe0f5;font-weight:500;margin-bottom:16px}
-  .hero p.tag{max-width:620px;color:#e7f0fb;font-size:1.02rem;margin-bottom:22px}
-  .pills{display:flex;flex-wrap:wrap;gap:9px}
-  .pill{border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:4px 13px;font-size:.84rem;color:#eaf2fc}
-  .hero .links{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:9px 18px;border-radius:8px;font-weight:600;font-size:.93rem}
-  .btn.solid{background:#fff;color:#0D2B50}
-  .btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
-  .btn:hover{text-decoration:none;opacity:.92}
+.hero{padding:clamp(2.75rem,6vw,5rem) 0 clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+h1{font-size:clamp(2.8rem,6.2vw,4.6rem);line-height:1;letter-spacing:-.035em;font-weight:800}
+.role{font-size:1.3rem;font-weight:600;color:var(--blue);margin-top:.9rem;line-height:1.35}
+.lead{margin-top:1.1rem;font-size:1.15rem;color:var(--soft);max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.15rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:650;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.btn.main:hover{filter:brightness(1.12);color:var(--blue-ink)}
 
-  section{padding:52px 0}
-  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
-  h2{font-size:1.5rem;color:var(--blue-dark);margin-bottom:4px}
-  h2::after{content:"";display:block;width:52px;height:3px;background:var(--blue);border-radius:2px;margin-top:8px}
-  .sub{color:var(--muted);margin:14px 0 24px;max-width:720px;font-size:.98rem}
+.demo{--pos:50%}
+.view{position:relative;aspect-ratio:1040/316;border-radius:6px;overflow:hidden;background:var(--fog);touch-action:pan-y}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.view .after{clip-path:inset(0 0 0 var(--pos))}
+.view::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.grip{position:absolute;top:50%;left:var(--pos);width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;color:#13202e;display:grid;place-items:center;pointer-events:none}
+.grip svg{width:20px}
+.view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.view:has(input:focus-visible){outline:3px solid var(--detect);outline-offset:3px}
+.sides{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;font-weight:650;margin-top:.55rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.95rem}
+.controls label{display:inline-flex;align-items:center;gap:.5rem;min-height:40px}
+.controls select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.4rem .5rem}
+.controls input{width:19px;height:19px;accent-color:var(--detect)}
+.note{font-size:.9rem;color:var(--soft);margin-top:.5rem}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
-  .stat b{display:block;font-size:1.45rem;color:var(--blue)}
-  .stat span{font-size:.84rem;color:var(--muted)}
+section{padding:clamp(3.2rem,7vw,5.5rem) 0}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.85rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.025em;font-weight:780;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.meta{color:var(--soft);margin-top:.5rem}
+.intro{font-size:1.12rem;max-width:40em;margin-top:1.1rem}
+.result{color:var(--detect);font-weight:700}
 
-  .fig{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
-  .fig img{display:block;width:100%;height:auto}
-  .fig .cap{font-size:.82rem;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
-  .figs2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.steps{list-style:none;padding:0;margin-top:2.6rem;display:grid;gap:clamp(2.4rem,5vw,3.6rem)}
+.steps>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.2rem,4vw,3.2rem);align-items:start}
+.steps p{margin-top:.6rem;color:var(--soft)}
+figure{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure a{display:block}
+figure img{width:100%}
+figcaption{background:var(--surface);color:var(--soft);font-size:.9rem;line-height:1.5;padding:.7rem .9rem;border-top:1px solid var(--line)}
+.pair{display:grid;gap:1rem}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-  .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,43,80,.12)}
-  .card img{width:100%;height:160px;object-fit:cover;object-position:center;border-radius:8px;border:1px solid var(--line);margin-bottom:12px}
-  .card img.figimg{object-fit:contain;background:#fff}
-  .card h3{font-size:1rem;color:var(--navy);margin-bottom:4px}
-  [data-theme="dark"] .card h3{color:var(--ink)}
-  .card .kind{font-size:.73rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-  .card p{font-size:.88rem;color:var(--muted);margin-bottom:10px}
-  .card .tech{font-size:.77rem;color:var(--chip-ink);background:var(--chip-bg);border-radius:6px;padding:3px 10px;display:inline-block}
+.plates{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.plates p{margin-top:1rem}
+.paper{margin-top:clamp(2rem,4vw,3rem);padding:clamp(1.3rem,3vw,2.2rem);background:var(--fog);border-radius:6px}
+.paper .status{font-weight:700;color:var(--blue)}
+.paper h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:.35rem;text-wrap:balance}
+.paper p{margin-top:.7rem;max-width:46em}
+.paper .actions{margin-top:1.2rem}
 
-  .skillrow{display:flex;gap:14px;margin-bottom:11px;align-items:baseline}
-  .skillrow b{min-width:200px;color:var(--blue-dark);font-size:.92rem}
-  .skillrow span{font-size:.92rem}
+.rows{margin-top:2rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:.4rem clamp(1.2rem,4vw,3.2rem);padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.row p{color:var(--soft)}
+.row .small{font-size:.95rem;color:var(--soft);margin-top:.2rem;font-weight:400}
+.row dd{margin:0;color:var(--soft)}
+.row dt{font-weight:700}
+.sub{margin-top:clamp(2.6rem,5vw,3.8rem)}
 
-  .tl{list-style:none;border-right:2px solid var(--line);margin-right:6px}
-  .tl li{position:relative;padding:0 26px 20px 0}
-  .tl li::before{content:"";position:absolute;right:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--card);box-shadow:0 0 0 2px var(--blue)}
-  .tl .when{font-size:.8rem;font-weight:700;color:var(--blue)}
-  .tl b{display:block;color:var(--navy)}
-  [data-theme="dark"] .tl b{color:var(--ink)}
-  .tl p{font-size:.9rem;color:var(--muted)}
+.contact{background:#143c6e;color:#fff}
+.contact p{margin-top:.9rem;color:#d6e3f2;font-size:1.12rem;max-width:36em}
+.contact .btn{background:none;border-color:#6f93bd;color:#fff}
+.contact .btn:hover{border-color:#fff}
+.contact .btn.main{background:#fff;border-color:#fff;color:#143c6e}
+footer{background:#143c6e;color:#b9cde3;font-size:.92rem}
+footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
 
-  .contactbox{text-align:center}
-  .contactbox .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-  .contactbox .btn.solid{background:var(--blue);color:#fff}
-
-  footer{background:var(--footer-bg);color:var(--footer-ink);padding:38px 0;text-align:center}
-  footer .links{display:flex;justify-content:center;gap:18px;margin-bottom:12px;flex-wrap:wrap}
-  footer a{color:#fff;font-weight:600;font-size:.93rem}
-  [data-theme="dark"] footer a{color:var(--footer-ink)}
-  footer small{color:var(--footer-ink);opacity:.75}
-
-  @media(max-width:680px){.figs2{grid-template-columns:1fr}.hero h1{font-size:2.1rem}.skillrow{flex-direction:column;gap:2px}.skillrow b{min-width:0}}
+@media(min-width:861px){.steps>li>div:first-child{position:sticky;top:92px}}
+@media(max-width:860px){
+  .hero .wrap,.steps>li,.plates,.row{grid-template-columns:minmax(0,1fr)}
+  .burger{display:grid}
+  .js .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:.4rem 1.25rem 1rem}
+  .js .menu.open{display:flex}
+  .js .menu a{display:block;padding:.75rem 0;font-size:1.05rem;color:var(--ink)}
+  html:not(.js) .burger{display:none}
+  html:not(.js) .menu{flex-wrap:wrap;gap:0 1rem}
+  .top .wrap{gap:.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.controls,.contact .actions{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav><div class="wrap">
-  <span class="brand">Mahdi Bideh</span>
-  <div class="navlinks">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-    <button id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
-  </div>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="name" href="#main">Mahdi Bideh</a>
+  <ul class="menu" id="menu">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#paper">Paper</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="icon" id="theme" type="button" aria-label="Switch between light and dark">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
+  <button class="icon burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
 </div></nav>
 
+<main id="main">
 <header class="hero"><div class="wrap">
-  <h1>Mahdi Bideh</h1>
-  <div class="role">Computer Vision &amp; AI Engineer</div>
-  <p class="tag">I turn hard visual problems into deployed systems — from foggy-image dehazing and object detection to pattern recognition and LLM-powered AI workflows.</p>
-  <div class="pills">
-    <span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">OpenCV</span>
-    <span class="pill">C++</span><span class="pill">Deep Learning</span><span class="pill">Pattern Recognition</span>
-    <span class="pill">Docker</span><span class="pill">vLLM</span><span class="pill">Golang</span><span class="pill">FastAPI</span>
-    <span class="pill">Nest.js</span>
+  <div>
+    <h1>Mahdi Bideh</h1>
+    <p class="role">Computer vision and AI engineer</p>
+    <p class="lead">I work on vision systems that still see when the image is poor, and I build the software that puts them to use. M.Sc. in Artificial Intelligence, with more than five years across research, backend and mobile development.</p>
+    <div class="actions">
+      <a class="btn main" href="mailto:mahdi.76911@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/mahdi76911">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mahdi-bideh/">LinkedIn</a>
+    </div>
   </div>
-  <div class="links">
-    <a class="btn solid" href="#projects">View projects</a>
-    <a class="btn ghost" href="mailto:mahdi.76911@gmail.com">mahdi.76911@gmail.com</a>
+  <div class="demo" id="demo">
+    <div class="view">
+      <img id="before" src="assets/demo/fog.webp" width="1040" height="316" alt="A street scene with a parked car, covered in synthetic fog">
+      <img id="after" class="after" src="assets/demo/gbda.webp" width="1040" height="316" alt="The same scene after fog removal">
+      <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+      <input id="slide" type="range" min="0" max="100" value="50" aria-label="Compare the foggy image with the result">
+    </div>
+    <div class="sides"><span>Foggy input</span><span id="label">GBDA Net (my method)</span></div>
+    <div class="controls">
+      <label>Compare with
+        <select id="method">
+          <option value="gbda">GBDA Net (my method)</option>
+          <option value="dcp">Dark Channel Prior</option>
+          <option value="fattal">Fattal</option>
+          <option value="tarel">Tarel</option>
+          <option value="retinex">Automated Retinex</option>
+          <option value="msrcp">MSRCP</option>
+          <option value="histeq">Histogram equalization</option>
+          <option value="original">Original, without fog</option>
+        </select>
+      </label>
+      <label><input id="detect" type="checkbox"> Show detections</label>
+    </div>
+    <p class="note">Drag to clear the fog. Real results from my M.Sc. thesis on the KITTI dataset.</p>
   </div>
 </div></header>
 
-<section id="about"><div class="wrap">
-  <h2>About</h2>
-  <p class="sub">I'm a Computer Vision and AI Engineer with an M.Sc. in Computer Science (Artificial Intelligence) from Amirkabir University of Technology and 5+ years across AI research, production backend, and mobile development. I like working where research meets shipping — from a Master's thesis in foggy-image dehazing and an accepted journal paper on license plate recognition, to real-time stock platforms, agentic AI workflows, and LLM serving at scale.</p>
-  <div class="stats">
-    <div class="stat"><b>5+</b><span>years in software &amp; AI</span></div>
-    <div class="stat"><b>1</b><span>accepted journal paper (plate recognition)</span></div>
-    <div class="stat"><b>10+</b><span>dehazing methods benchmarked</span></div>
-    <div class="stat"><b>8+</b><span>products led to cloud deployment</span></div>
-  </div>
-  <div class="figs2">
-    <div class="fig">
-      <img src="assets/kitti-dehazing-grid.png" alt="Dehazing methods compared side by side on a foggy KITTI street scene" loading="lazy">
-      <div class="cap">My method vs. classical &amp; deep baselines on a foggy KITTI street scene — haze removed while lane and vehicle structure stays intact.</div>
+<section id="research" class="band"><div class="wrap">
+  <h2>Helping cameras find cars in fog</h2>
+  <p class="meta">M.Sc. thesis, Amirkabir University of Technology, 2021 to 2022</p>
+  <p class="intro">Driver-assistance cameras lose vehicles in fog. Most dehazing methods try to make the picture look better. I trained a network to make the cars detectable again, and <span class="result">vehicle detection in fog improved by 22%</span>.</p>
+  <ol class="steps">
+    <li>
+      <div><h3>1. Make realistic fog</h3>
+      <p>Photos of the same street with and without fog hardly exist, so I generated them. A depth map says how far away everything is, and the scattering model adds fog to match.</p>
+      <p>The CARLA driving simulator gave thousands more clear and foggy pairs with controlled fog density.</p></div>
+      <div class="pair">
+        <figure><a href="assets/synthetic-fog-study.png"><img src="assets/synthetic-fog-study.webp" width="1500" height="614" loading="lazy" alt="Diagram: one depth map becomes two fog-density maps, which are combined with a clear street photo into four foggy versions"></a>
+        <figcaption>One scene, four fogs: beta sets the density and A the brightness.</figcaption></figure>
+        <figure><a href="assets/carla-simulator-pipeline.png"><img src="assets/carla-fog-pairs.webp" width="1400" height="604" loading="lazy" alt="Simulated city streets from CARLA with increasing fog"></a>
+        <figcaption>Simulated streets from CARLA, from clear to dense fog.</figcaption></figure>
+      </div>
+    </li>
+    <li>
+      <div><h3>2. Remove it, with the detector in the loop</h3>
+      <p>GBDA Net is a dehazing autoencoder. Its loss includes how well YOLOv5 detections on the cleaned image overlap the real cars, so it keeps what a detector needs.</p>
+      <p>I compared it with more than ten classical and learned methods, using SSIM, PSNR, UQI and no-reference metrics.</p></div>
+      <figure><a href="assets/kitti-yolo-detection-grid.png"><img src="assets/kitti-detection-grid.webp" width="1400" height="582" loading="lazy" alt="Nine versions of the same street with YOLO detection boxes: original, foggy, and seven dehazing methods"></a>
+      <figcaption>YOLOv5 detections on one KITTI scene after each method. Select the image for full size.</figcaption></figure>
+    </li>
+  </ol>
+</div></section>
+
+<section id="paper"><div class="wrap">
+  <div class="plates">
+    <figure><a href="assets/license-plate-recognition.png"><img src="assets/license-plates.webp" width="1248" height="700" loading="lazy" alt="Three reference Persian license plates above three synthetic plates with rotation, dirt and colour changes"></a></figure>
+    <div>
+      <h2>Reading Persian license plates</h2>
+      <p>We built a generator for more than 10,000 synthetic plates, with random tilt, dirt and noise, and trained YOLO, CapsNet and U-Net models on them. They passed 89% accuracy in difficult conditions.</p>
+      <p>Too much noise makes a plate unreadable, and a model trained on it learns the wrong thing. That problem became a paper.</p>
     </div>
-    <div class="fig">
-      <img src="assets/synthetic-fog-study.png" alt="Synthetic fog generation pipeline with depth map, fog-density maps and composited foggy scenes" loading="lazy">
-      <div class="cap">Synthetic fog generation pipeline: a depth map is shaped by β into a fog-density field and composited with intensity A — thousands of clean/foggy training pairs from one scene.</div>
+  </div>
+  <article class="paper">
+    <p class="status">Accepted, to appear in AUT Journal of Mathematics and Computing</p>
+    <h3>GERIS: A Game-Theoretic Framework for Filtering Instance-Dependent Label Noise in License Plate Data Augmentation</h3>
+    <p>Seyedeh Sara Jalili Shani, Rouhollah Ahmadian, Amin Rahmani, <strong>Mahdi Bideh</strong>, Mehdi Ghatee</p>
+    <p>GERIS treats the noise settings as players in a game. Each one competes for a place in the training set, judged by how close its plates stay to labelled data and how much it helps the model's reliability. In our experiments it beat existing instance-selection methods in accuracy and robustness.</p>
+    <div class="actions">
+      <a class="btn main" href="https://arxiv.org/abs/2609.31731">Read on arXiv</a>
+      <a class="btn" href="https://doi.org/10.22060/ajmc.2025.23680.1288">Journal DOI</a>
     </div>
+  </article>
+</div></section>
+
+<section id="software" class="band"><div class="wrap">
+  <h2>Software I have built</h2>
+  <div class="rows">
+    <div class="row"><div><h3>Sahmnak, stock market simulator</h3><p class="small">Go, MQTT, WebSocket</p></div>
+      <p>A crawler that follows the Iranian stock exchange within seconds and streams live prices to thousands of users.</p></div>
+    <div class="row"><div><h3>Sahmnak for Android</h3><p class="small">Kotlin, WebSocket</p></div>
+      <p>The mobile app for the simulator, with live prices and a light in-app cache. I also moved the older Java code to Kotlin.</p></div>
+    <div class="row"><div><h3>Bookitall, online bookstore</h3><p class="small">Nest.js, PostgreSQL, MongoDB, Docker</p></div>
+      <p>The microservice backend: REST APIs for the store and automated deployment with Docker.</p></div>
+    <div class="row"><div><h3>Board-game recommenders</h3><p class="small">Python, scikit-learn</p></div>
+      <p>Two recommenders, one based on a game you already like and one on a questionnaire. We collected the data from about 500 people.</p></div>
   </div>
 </div></section>
 
-<section id="projects" class="alt"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="sub">Selected work — research and production, 2020 → present. Full details in my portfolio.</p>
-  <div class="cards">
-
-    <div class="card"><div class="kind">Research · Deep Learning</div>
-      <h3>GBDA Net — Dehazing with Object-Visibility-Aware Loss</h3>
-      <p>Master's thesis: single-image dehazing autoencoder trained with IoU of YOLOv5 detections, improving vehicle detection in fog by 22% for ADAS.</p>
-      <span class="tech">PyTorch · YOLOv5 · KITTI · RESIDE</span></div>
-
-    <div class="card"><div class="kind">Research · CV</div>
-      <img class="figimg" src="assets/defogging-methods-taxonomy.jpg" alt="Taxonomy of image defogging methods: image restoration, image enhancement and fusion-based approaches" loading="lazy">
-      <h3>Classical Dehazing Methods Survey</h3>
-      <p>Reproduced DCP, Retinex, CLAHE, Fattal and Tarel from the papers with per-method contrast metrics (SSIM, PSNR, UQI, no-reference) in MATLAB + Python.</p>
-      <span class="tech">MATLAB · Python · OpenCV</span></div>
-
-    <div class="card"><div class="kind">Deep Learning · CV</div>
-      <img src="assets/kitti-yolo-detection-grid.png" alt="YOLO car detections on a KITTI scene, with and without dehazing" loading="lazy">
-      <h3>YOLOv5 on KITTI</h3>
-      <p>Custom data configs, KITTI→YOLO label conversion, trained weights — detection backbone for the dehazing evaluation pipeline.</p>
-      <span class="tech">YOLOv5 · KITTI</span></div>
-
-    <div class="card"><div class="kind">Deep Learning</div>
-      <img src="assets/license-plate-recognition.png" alt="Persian license plates: reference plates and synthetic test variations" loading="lazy">
-      <h3>Persian License Plate Recognition</h3>
-      <p>89%+ accuracy under challenging conditions with YOLO, CAPSNET and U-Net on a synthetic dataset of 10,000+ plates. The resulting paper, <a href="https://arxiv.org/abs/2609.31731">GERIS</a>, is accepted by AUT Journal of Mathematics and Computing.</p>
-      <span class="tech">YOLO · CAPSNET · U-Net</span></div>
-
-    <div class="card"><div class="kind">Research · Synthetic Data</div>
-      <img class="figimg" src="assets/carla-simulator-pipeline.png" alt="Aerial CARLA simulator street scenes at increasing fog density" loading="lazy">
-      <h3>Forging Fog — CARLA Synthetic Fog Dataset</h3>
-      <p>Thousands of clean/foggy street-scene pairs generated in the CARLA simulator with controlled depth and fog density, extending the dehazing training pipeline beyond real-world KITTI/RESIDE.</p>
-      <span class="tech">CARLA · Python · OpenCV</span></div>
-
-    <div class="card"><div class="kind">Backend · Golang</div>
-      <h3>Sahmnak — Real-Time Stock Simulator</h3>
-      <p>High-performance Golang crawler syncing the Iranian stock exchange in seconds; MQTT + WebSocket streaming to thousands of concurrent users.</p>
-      <span class="tech">Golang · MQTT · WebSocket</span></div>
-
-    <div class="card"><div class="kind">Backend · Node</div>
-      <h3>Bookitall Microservices</h3>
-      <p>Microservice architecture for an online bookstore on Nest.js: REST APIs, PostgreSQL/MongoDB, automated Docker deployment.</p>
-      <span class="tech">Nest.js · Docker · PostgreSQL</span></div>
-
-    <div class="card"><div class="kind">Mobile</div>
-      <h3>Sahmnak Android App</h3>
-      <p>Kotlin app with real-time price updates over WebSocket and a lightweight in-app cache; Java→Kotlin legacy refactor.</p>
-      <span class="tech">Kotlin · WebSocket</span></div>
-
-    <div class="card"><div class="kind">Research · NLP/ML</div>
-      <h3>Board Game Recommender Systems</h3>
-      <p>Two recommender systems (similar-game and questionnaire-based) on data from ~500 participants — dataset, questionnaire, and models.</p>
-      <span class="tech">Python · Scikit-learn</span></div>
-
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <p class="sub">The tools I reach for, by category.</p>
-  <div class="skillrow"><b>Programming</b><span>Python, C++, C# (+WPF), MATLAB, R, Java, Kotlin, Golang, SQL, JavaScript, PHP</span></div>
-  <div class="skillrow"><b>Deep Learning &amp; CV</b><span>PyTorch, TensorFlow, Keras, Scikit-learn, OpenCV, YOLOv5, image quality assessment (SSIM, PSNR, UQI, no-reference descriptors)</span></div>
-  <div class="skillrow"><b>AI Engineering</b><span>Agentic AI workflows, LLM serving with vLLM, pattern matching pipelines, model deployment</span></div>
-  <div class="skillrow"><b>Backend &amp; APIs</b><span>FastAPI, Flask, Nest.js, Django, REST, WebSocket, MQTT, PostgreSQL, MongoDB</span></div>
-  <div class="skillrow"><b>DevOps &amp; Tooling</b><span>Docker, Docker Compose, CI/CD, Git, Linux (Ubuntu), AWS, Jupyter, LaTeX, CARLA Simulator</span></div>
-  <div class="skillrow"><b>Languages</b><span>Persian (native), English (advanced — TOEFL 106)</span></div>
-</div></section>
-
-<section id="experience" class="alt"><div class="wrap">
+<section id="experience"><div class="wrap">
   <h2>Experience</h2>
-  <p class="sub">Research and industry, in parallel.</p>
-  <ul class="tl">
-    <li><span class="when">Nov 2025 — Present</span><b>Computer Vision / AI Engineer — Resana</b><p>Image matching R&amp;D; agentic AI workflows; LLM serving with vLLM.</p></li>
-    <li><span class="when">Jul 2023 — Apr 2025</span><b>Research Support for PhD Student — KU Leuven University</b><p>Python data analysis and predictive modeling supporting 3 academic publications.</p></li>
-    <li><span class="when">2019 — 2022</span><b>Software Developer &amp; Product Manager — Vnegar (Sharif Tech Complex)</b><p>Led 8 app projects (Android, C# servers, AWS); Java→Kotlin legacy refactor.</p></li>
-    <li><span class="when">Jul 2021 — Present</span><b>Private Tutor</b><p>30+ students: programming, machine learning, neural networks, computer vision.</p></li>
-  </ul>
-</div></section>
-
-<section id="contact"><div class="wrap contactbox">
-  <h2 style="display:inline-block">Get in touch</h2>
-  <p class="sub" style="margin:14px auto 0">Open to computer vision, AI engineering, and research opportunities.</p>
-  <div class="links">
-    <a class="btn solid" href="mailto:mahdi.76911@gmail.com">mahdi.76911@gmail.com</a>
-    <a class="btn ghost" style="border-color:var(--line);color:var(--ink)" href="https://github.com/mahdi76911">github.com/mahdi76911</a>
-    <a class="btn ghost" style="border-color:var(--line);color:var(--ink)" href="https://www.linkedin.com/in/mahdi-bideh/">LinkedIn</a>
+  <div class="rows">
+    <div class="row"><div><h3>Computer Vision and AI Engineer</h3><p class="small">Resana, Nov 2025 to present</p></div>
+      <p>Image matching R&amp;D, agentic AI workflows, and LLM serving with vLLM.</p></div>
+    <div class="row"><div><h3>Research Support, PhD Project</h3><p class="small">KU Leuven, Jul 2023 to Apr 2025</p></div>
+      <p>Data analysis and predictive modelling in Python, used in 3 academic publications.</p></div>
+    <div class="row"><div><h3>Software Developer, later Product Manager</h3><p class="small">Vnegar, Sharif Technology Services Complex, 2019 to 2022</p></div>
+      <p>Led 8 app projects, from Android and C# servers to deployment on AWS.</p></div>
+    <div class="row"><div><h3>Private Tutor</h3><p class="small">Jul 2021 to present</p></div>
+      <p>More than 30 students, from first programs to neural networks and computer vision.</p></div>
+  </div>
+  <h2 class="sub">Education</h2>
+  <div class="rows">
+    <div class="row"><div><h3>M.Sc. Computer Science, Artificial Intelligence</h3><p class="small">2020 to 2022</p></div>
+      <p>Amirkabir University of Technology (Tehran Polytechnic). Ranked 2nd among the department's AI students.</p></div>
+    <div class="row"><div><h3>B.Sc. Computer Science</h3><p class="small">2016 to 2020</p></div>
+      <p>Shahed University, Tehran. Ranked 1st in the department.</p></div>
   </div>
 </div></section>
 
-<footer><div class="wrap">
-  <small>© 2026 Designed and Developed by Mahdi Bideh</small>
-</div></footer>
+<section id="skills" class="band"><div class="wrap">
+  <h2>Skills</h2>
+  <dl class="rows">
+    <div class="row"><dt>Deep learning and vision</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, YOLOv5, image quality assessment</dd></div>
+    <div class="row"><dt>AI engineering</dt><dd>Agentic workflows, LLM serving with vLLM, model deployment</dd></div>
+    <div class="row"><dt>Programming</dt><dd>Python, C++, C#, Go, Java, Kotlin, JavaScript, SQL, MATLAB, R, PHP</dd></div>
+    <div class="row"><dt>Backend</dt><dd>FastAPI, Flask, Django, Nest.js, REST, WebSocket, MQTT, PostgreSQL, MongoDB</dd></div>
+    <div class="row"><dt>Tools</dt><dd>Docker, CI/CD, Git, Linux, AWS, Jupyter, LaTeX, CARLA Simulator</dd></div>
+    <div class="row"><dt>Languages</dt><dd>Persian (native), English (TOEFL iBT 106)</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I am open to computer vision, AI engineering and research opportunities.</p>
+  <div class="actions">
+    <a class="btn main" href="mailto:mahdi.76911@gmail.com">mahdi.76911@gmail.com</a>
+    <a class="btn" href="https://github.com/mahdi76911">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/mahdi-bideh/">LinkedIn</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Mahdi Bideh</div></footer>
 
 <script>
 (function(){
-  var root=document.documentElement, btn=document.getElementById('themeToggle');
-  var saved=null; try{saved=localStorage.getItem('theme')}catch(e){}
-  var theme=saved || (window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  root.setAttribute('data-theme',theme);
-  btn.textContent=theme==='dark'?'☀️':'🌙';
-  btn.addEventListener('click',function(){
-    theme=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',theme);
-    btn.textContent=theme==='dark'?'☀️':'🌙';
-    try{localStorage.setItem('theme',theme)}catch(e){}
+  var root=document.documentElement,$=function(i){return document.getElementById(i)};
+  root.classList.add('js');
+
+  $('theme').addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t);
+    try{localStorage.setItem('theme',t)}catch(e){}
   });
+
+  var menu=$('menu'),burger=$('burger');
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open)}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+
+  var slide=$('slide'),demo=$('demo'),method=$('method'),detect=$('detect');
+  function place(){demo.style.setProperty('--pos',slide.value+'%')}
+  function images(){
+    var d=detect.checked?'-det':'',name=method.options[method.selectedIndex].text;
+    $('before').src='assets/demo/fog'+d+'.webp';
+    $('after').src='assets/demo/'+method.value+d+'.webp';
+    $('after').alt='The same scene: '+name+(d?', with YOLOv5 detections marked':'');
+    $('label').textContent=name;
+  }
+  slide.addEventListener('input',place);
+  method.addEventListener('change',images);
+  detect.addEventListener('change',images);
+  place();images();
 })();
 </script>
-
 </body>
 </html>
