@@ -112,6 +112,7 @@ figcaption{background:var(--surface);color:var(--soft);font-size:.9rem;line-heig
 .paper p{margin-top:.7rem;max-width:46em}
 .paper .actions{margin-top:1.2rem}
 
+sup{line-height:0}
 .rows{margin-top:2rem;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:.4rem clamp(1.2rem,4vw,3.2rem);padding:1.35rem 0;border-bottom:1px solid var(--line)}
 .row p{color:var(--soft)}
@@ -149,6 +150,7 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="name" href="#main">Mahdi Bideh</a>
   <ul class="menu" id="menu">
+    <li><a href="#work">Work</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#paper">Paper</a></li>
     <li><a href="#software">Software</a></li>
@@ -204,7 +206,20 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
   </div>
 </div></header>
 
-<section id="research" class="band"><div class="wrap">
+<section id="work" class="band"><div class="wrap">
+  <h2>What I build at Resana</h2>
+  <p class="meta">Computer Vision and AI Engineer, November 2025 to present</p>
+  <div class="rows">
+    <div class="row"><div><h3>An AI agent for image matching</h3><p class="small">Python, FastAPI, MCP, vLLM, Qdrant, React, TypeScript</p></div>
+      <p>An LLM agent that runs 23 image-analysis tools from a chat. As its main developer I built the agent, the vector search over 12.4 million descriptors and the web app, and I test it with an LLM judge calibrated against human labels. <span class="result">Each search went from 1.61&nbsp;s to 0.12&nbsp;s</span>, with slightly higher accuracy.</p></div>
+    <div class="row"><div><h3>A detector for bad scans</h3><p class="small">PyTorch, CNN segmentation, Docker, NVIDIA DGX&nbsp;Spark</p></div>
+      <p>It finds scanned images that must be redone because part of the subject is cut off at the edge, with 0.967 balanced accuracy in nested cross-validation. <span class="result">It checks 1 million scans in 73 minutes.</span></p></div>
+    <div class="row"><div><h3>A faster matching engine</h3><p class="small">C++, Eigen, OpenMP</p></div>
+      <p>I ported a deep-descriptor matcher from Python to C++ and wrote its assignment solver. <span class="result">A full run went from 1&nbsp;h&nbsp;19&nbsp;min to 21&nbsp;min</span>, with scores within 10<sup>−6</sup> of the Python version.</p></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
   <h2>Helping cameras find cars in fog</h2>
   <p class="meta">M.Sc. thesis, Amirkabir University of Technology, 2021 to 2022</p>
   <p class="intro">Driver-assistance cameras lose vehicles in fog. Most dehazing methods try to make the picture look better. I trained a network to make the cars detectable again, and <span class="result">vehicle detection in fog improved by 22%</span>.</p>
@@ -230,7 +245,7 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
   </ol>
 </div></section>
 
-<section id="paper"><div class="wrap">
+<section id="paper" class="band"><div class="wrap">
   <div class="plates">
     <figure><a href="assets/license-plate-recognition.png"><img src="assets/license-plates.webp" width="1248" height="700" loading="lazy" alt="Three reference Persian license plates above three synthetic plates with rotation, dirt and colour changes"></a></figure>
     <div>
@@ -251,8 +266,8 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
   </article>
 </div></section>
 
-<section id="software" class="band"><div class="wrap">
-  <h2>Software I have built</h2>
+<section id="software"><div class="wrap">
+  <h2>Earlier software</h2>
   <div class="rows">
     <div class="row"><div><h3>Sahmnak, stock market simulator</h3><p class="small">Go, MQTT, WebSocket</p></div>
       <p>A crawler that follows the Iranian stock exchange within seconds and streams live prices to thousands of users.</p></div>
@@ -265,7 +280,7 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
+<section id="experience" class="band"><div class="wrap">
   <h2>Experience</h2>
   <div class="rows">
     <div class="row"><div><h3>Computer Vision and AI Engineer</h3><p class="small">Resana, Nov 2025 to present</p></div>
@@ -286,14 +301,14 @@ footer .wrap{border-top:1px solid #3a5f8d;padding:1.3rem 0}
   </div>
 </div></section>
 
-<section id="skills" class="band"><div class="wrap">
+<section id="skills"><div class="wrap">
   <h2>Skills</h2>
   <dl class="rows">
-    <div class="row"><dt>Deep learning and vision</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, YOLOv5, image quality assessment</dd></div>
-    <div class="row"><dt>AI engineering</dt><dd>Agentic workflows, LLM serving with vLLM, model deployment</dd></div>
-    <div class="row"><dt>Programming</dt><dd>Python, C++, C#, Go, Java, Kotlin, JavaScript, SQL, MATLAB, R, PHP</dd></div>
-    <div class="row"><dt>Backend</dt><dd>FastAPI, Flask, Django, Nest.js, REST, WebSocket, MQTT, PostgreSQL, MongoDB</dd></div>
-    <div class="row"><dt>Tools</dt><dd>Docker, CI/CD, Git, Linux, AWS, Jupyter, LaTeX, CARLA Simulator</dd></div>
+    <div class="row"><dt>Deep learning and vision</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, YOLOv5, U-Net, image segmentation, image quality assessment</dd></div>
+    <div class="row"><dt>AI engineering</dt><dd>LLM agents, Model Context Protocol (MCP), LLM serving with vLLM, LLM-as-judge evaluation, Qdrant, MLflow, DVC</dd></div>
+    <div class="row"><dt>Programming</dt><dd>Python, C++ (Eigen, OpenMP), TypeScript, JavaScript, C#, Go, Java, Kotlin, SQL, MATLAB, R, PHP</dd></div>
+    <div class="row"><dt>Backend and web</dt><dd>FastAPI, Flask, Django, Nest.js, React, REST, WebSocket, MQTT, PostgreSQL, MongoDB, MinIO</dd></div>
+    <div class="row"><dt>Tools</dt><dd>Docker, GitHub Actions, CI/CD, Git, Linux, AWS, Playwright, Jupyter, LaTeX, CARLA Simulator</dd></div>
     <div class="row"><dt>Languages</dt><dd>Persian (native), English (TOEFL iBT 106)</dd></div>
   </dl>
 </div></section>
